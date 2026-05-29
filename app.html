@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agency OS — Dashboard</title>
+  <meta name="description" content="Agency OS Dashboard - Manage tasks, finances, team, and operations">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <!-- Page Loader -->
+  <div class="page-loader" id="page-loader">
+    <div style="text-align:center">
+      <div class="loader" style="margin:0 auto 16px"></div>
+      <p style="color:var(--text-muted);font-size:var(--fs-sm)">Loading Agency OS...</p>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-shell" id="app-shell" style="display:none">
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">⚡</div>
+        <span class="brand-text">Agency OS</span>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <!-- Nav items injected by JS based on role -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="sidebar-user" onclick="navigateTo('profile')">
+          <div class="avatar" id="sidebar-avatar">?</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebar-user-name">Loading...</div>
+            <div class="sidebar-user-role" id="sidebar-user-role">—</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="topbar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <span style="width:20px;height:20px" id="toggle-icon"></span>
+          </button>
+          <div>
+            <div class="topbar-title" id="topbar-title">Dashboard</div>
+            <div class="topbar-subtitle" id="topbar-subtitle"></div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search" id="global-search-btn" onclick="openCommandPalette()">
+            <span style="width:16px;height:16px;color:var(--text-muted)" id="search-icon"></span>
+            <span>Search...</span>
+            <kbd>Ctrl+K</kbd>
+          </div>
+          <button class="btn-icon" id="theme-toggle-btn" data-tooltip="Toggle theme">
+            <span style="width:18px;height:18px" id="topbar-theme-icon"></span>
+          </button>
+          <div class="dropdown" id="notif-dropdown">
+            <button class="btn-icon notification-btn" id="notif-btn" data-tooltip="Notifications" style="position:relative">
+              <span style="width:18px;height:18px" id="notif-icon"></span>
+              <span class="count hidden" id="notif-count" style="position:absolute;top:-4px;right:-4px;background:var(--danger);color:white;font-size:10px;padding:2px 4px;border-radius:10px;font-weight:bold;line-height:1">0</span>
+            </button>
+            <div class="dropdown-menu" id="notif-dropdown-menu" style="width:320px; right:-10px; left:auto; padding:0; overflow:hidden">
+              <div style="padding:12px 16px; border-bottom:1px solid var(--border-color); font-weight:600; display:flex; justify-content:space-between; background:var(--bg-card)">
+                <span>Notifications</span>
+                <span style="font-size:12px; color:var(--primary-light); cursor:pointer; font-weight:normal" onclick="NotificationSystem.markAllRead()">Mark all read</span>
+              </div>
+              <div id="notif-list" style="max-height:350px; overflow-y:auto; background:var(--bg-hover)">
+                <div style="padding:24px; text-align:center; color:var(--text-muted); font-size:14px">No notifications</div>
+              </div>
+            </div>
+          </div>
+          <div class="dropdown" id="user-dropdown">
+            <div class="avatar" id="topbar-avatar" style="cursor:pointer">?</div>
+            <div class="dropdown-menu" id="user-dropdown-menu">
+              <div class="dropdown-item" onclick="navigateTo('profile')">
+                <span style="width:16px;height:16px" class="di-profile"></span> Profile
+              </div>
+              <div class="dropdown-item" onclick="navigateTo('settings')">
+                <span style="width:16px;height:16px" class="di-settings"></span> Settings
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" style="color:var(--danger)" onclick="logout()">
+                <span style="width:16px;height:16px" class="di-logout"></span> Sign Out
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Content -->
+      <main class="page-content" id="page-content">
+        <!-- Pages loaded dynamically -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Command Palette -->
+  <div class="modal-overlay" id="command-palette-overlay">
+    <div class="modal" style="max-width:600px;padding:0;overflow:hidden" id="command-palette">
+      <div style="padding:16px;border-bottom:1px solid var(--border-color)">
+        <input type="text" class="input w-full" id="command-input" placeholder="Type a command or search..." style="border:none;background:transparent;font-size:var(--fs-md);padding:0">
+      </div>
+      <div id="command-results" style="max-height:360px;overflow-y:auto;padding:8px">
+        <!-- Results injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Panel -->
+  <div class="modal-overlay" id="notif-overlay">
+    <div class="modal" style="max-width:420px;position:fixed;right:16px;top:72px;max-height:calc(100vh - 88px)" id="notif-panel">
+      <div class="modal-header">
+        <h3 class="modal-title">Notifications</h3>
+        <button class="btn btn-ghost btn-sm" id="mark-all-read">Mark all read</button>
+      </div>
+      <div id="notif-list" style="overflow-y:auto;max-height:calc(100vh - 200px)">
+        <div class="empty-state" style="padding:var(--sp-8)">
+          <p class="text-muted text-sm">No notifications yet</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Supabase CDN: MUST load synchronously BEFORE config.js and auth.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Config (creates the supabase client via initSupabase()) -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/localstore.js"></script>
+  <script src="assets/js/charts.js"></script>
+
+  <!-- Initialize Supabase client immediately -->
+  <script>initSupabase();</script>
+
+  <!-- App Scripts -->
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/commands.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/tasks.js"></script>
+  <script src="assets/js/finance.js"></script>
+  <script src="assets/js/chat.js"></script>
+  <script src="assets/js/meetings.js"></script>
+  <script src="assets/js/analytics.js"></script>
+  <script src="assets/js/profile.js"></script>
+  <script src="assets/js/members.js"></script>
+  <script src="assets/js/audit.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/calendar.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

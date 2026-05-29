@@ -1,0 +1,126 @@
+/* ============================================================
+   AGENCY OS - PAGE SPECIFIC STYLES
+   ============================================================ */
+
+/* Command Palette Customizations */
+#command-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+.command-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+}
+.command-item:hover, .command-item.selected {
+  background: var(--bg-hover);
+}
+
+/* Notifications Customizations */
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.notif-item:hover {
+  background: var(--bg-hover);
+}
+.notif-item.unread {
+  background: rgba(108, 92, 231, 0.05);
+}
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.notif-dot.active {
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+.notif-content {
+  flex: 1;
+}
+.notif-title {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.notif-message {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+.notif-time {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* Chat Layout Fixes */
+@media (max-width: 768px) {
+  .chat-layout {
+    flex-direction: column;
+    height: calc(100vh - 160px) !important;
+  }
+  .chat-sidebar {
+    width: 100% !important;
+    height: 40% !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .chat-main {
+    height: 60% !important;
+  }
+}
+
+/* Meetings Layout Fixes */
+@media (max-width: 768px) {
+  #live-meeting-overlay > div > div:nth-child(2) {
+    flex-direction: column;
+  }
+  #live-meeting-overlay > div > div:nth-child(2) > div:nth-child(2) {
+    width: 100% !important;
+    height: 300px;
+    border-left: none !important;
+    border-top: 1px solid var(--border-color);
+  }
+}
+
+/* Analytics Tooltips */
+.hover-show {
+  background: var(--bg-card);
+  padding: 4px 8px;
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  pointer-events: none;
+  margin-bottom: 4px;
+}
+
+/* Custom Animations */
+@keyframes chartFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

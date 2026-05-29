@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agency OS — Login</title>
+  <meta name="description" content="Agency Management System - Enterprise Operating System for Teams">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <style>
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-primary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated background */
+    .login-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .login-bg .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .login-bg .orb:nth-child(1) {
+      width: 400px;
+      height: 400px;
+      background: var(--primary);
+      top: -100px;
+      left: -100px;
+      animation-delay: 0s;
+    }
+
+    .login-bg .orb:nth-child(2) {
+      width: 300px;
+      height: 300px;
+      background: var(--accent);
+      bottom: -80px;
+      right: -80px;
+      animation-delay: -7s;
+    }
+
+    .login-bg .orb:nth-child(3) {
+      width: 200px;
+      height: 200px;
+      background: var(--danger);
+      top: 50%;
+      left: 60%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      25% {
+        transform: translate(30px, -50px) scale(1.1);
+      }
+
+      50% {
+        transform: translate(-20px, 20px) scale(0.9);
+      }
+
+      75% {
+        transform: translate(50px, 30px) scale(1.05);
+      }
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: var(--sp-4);
+    }
+
+    .login-card {
+      background: rgba(26, 26, 46, 0.8);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-xl);
+      padding: var(--sp-10);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="light"] .login-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: var(--sp-8);
+    }
+
+    .login-logo .logo-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: var(--sp-4);
+      box-shadow: 0 8px 30px rgba(108, 92, 231, 0.4);
+    }
+
+    .login-logo h1 {
+      font-size: var(--fs-2xl);
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-logo p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      margin-top: var(--sp-1);
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-5);
+    }
+
+    .login-input-wrapper {
+      position: relative;
+    }
+
+    .login-input-wrapper .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .login-input-wrapper input {
+      width: 100%;
+      padding: 14px 14px 14px 44px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: var(--fs-base);
+      transition: all var(--transition-fast);
+    }
+
+    .login-input-wrapper input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+    }
+
+    .login-input-wrapper input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .login-btn {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-weight: 700;
+      font-size: var(--fs-base);
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 4px 20px rgba(108, 92, 231, 0.4);
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-2);
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(108, 92, 231, 0.5);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .login-btn .loader {
+      width: 18px;
+      height: 18px;
+      border-width: 2px;
+    }
+
+    .login-error {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(225, 112, 85, 0.1);
+      border: 1px solid rgba(225, 112, 85, 0.2);
+      color: var(--danger);
+      font-size: var(--fs-sm);
+      display: none;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: var(--sp-6);
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+
+    .theme-toggle-login {
+      position: fixed;
+      top: var(--sp-4);
+      right: var(--sp-4);
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-page">
+    <!-- Animated orbs -->
+    <div class="login-bg">
+      <div class="orb"></div>
+      <div class="orb"></div>
+      <div class="orb"></div>
+    </div>
+
+    <!-- Theme toggle -->
+    <button class="btn-icon theme-toggle-login" id="login-theme-toggle" data-tooltip="Toggle theme">
+      <span style="width:20px;height:20px" id="theme-icon"></span>
+    </button>
+
+    <div class="login-container">
+      <div class="login-card animate-slide-up">
+        <div class="login-logo">
+          <div class="logo-icon">⚡</div>
+          <h1>Agency OS</h1>
+          <p>Enterprise Management System</p>
+        </div>
+
+        <form class="login-form" id="login-form">
+          <div class="login-input-wrapper">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4-4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <input type="text" id="login-id" placeholder="User ID" autocomplete="username" required>
+          </div>
+          <div class="login-input-wrapper">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0110 0v4" />
+              </svg>
+            </span>
+            <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required>
+          </div>
+          <div class="login-error" id="login-error"></div>
+          <button type="submit" class="login-btn" id="login-btn">
+            <span>Sign In</span>
+          </button>
+        </form>
+
+        <div class="login-footer">
+          <p>Agency OS v1.0 — Powered by Supabase</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase CDN (same URL as setup.html - known to work) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    // ============================================================
+    // SELF-CONTAINED LOGIN - creates its own Supabase client
+    // ============================================================
+    var _sb = null;
+    try {
+      _sb = window.supabase.createClient(
+        'https://ooiunsbdftqsodemhmeg.supabase.co',
+        'sb_publishable_LDdIdrvKMXs-TXIpnSGXVg_ML-eV2Ex'
+      );
+    } catch(e) { console.error('Failed to create Supabase client:', e); }
+
+    // Theme
+    (function () {
+      var theme = localStorage.getItem('agency_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      var themeIcon = document.getElementById('theme-icon');
+      if (themeIcon) themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+
+      var toggleBtn = document.getElementById('login-theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var cur = document.documentElement.getAttribute('data-theme');
+          var next = cur === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('agency_theme', next);
+          if (themeIcon) themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+        });
+      }
+    })();
+
+    // Check if already logged in via localStorage
+    (function() {
+      if (localStorage.getItem('agency_user_id')) {
+        window.location.href = 'app.html';
+        return;
+      }
+    })();
+
+    // Login form handler
+    document.getElementById('login-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      var loginId = document.getElementById('login-id').value.trim();
+      var password = document.getElementById('login-password').value.trim();
+      var btn = document.getElementById('login-btn');
+      var errorEl = document.getElementById('login-error');
+
+      errorEl.textContent = '';
+      errorEl.classList.remove('show');
+
+      if (!loginId || !password) {
+        errorEl.textContent = 'Please enter both User ID and Password.';
+        errorEl.classList.add('show');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<div class="loader" style="width:18px;height:18px;border-width:2px;display:inline-block"></div>';
+
+      try {
+        if (!_sb) throw new Error('Cannot connect to server. Please check your internet connection.');
+
+        // Custom Login Query: Check profiles table (case-insensitive)
+        var { data, error } = await _sb
+          .from('profiles')
+          .select('id, role, status, password')
+          .ilike('login_id', loginId)
+          .single();
+
+        if (error || !data) {
+          throw new Error('Invalid User ID or Password.');
+        }
+
+        if (data.password !== password) {
+          throw new Error('Invalid User ID or Password.');
+        }
+
+        if (data.status === 'suspended') {
+          throw new Error('Your account is suspended. Contact an administrator.');
+        }
+
+        // Login successful! Save to localStorage
+        localStorage.setItem('agency_user_id', data.id);
+        localStorage.setItem('agency_role', data.role);
+        
+        window.location.href = 'app.html';
+      } catch (err) {
+        errorEl.textContent = err.message || 'Invalid credentials';
+        errorEl.classList.add('show');
+        btn.disabled = false;
+        btn.innerHTML = '<span>Sign In</span>';
+      }
+    });
+  </script>
+</body>
+
+</html>

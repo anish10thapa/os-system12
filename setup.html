@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Agency OS - Super Admin Setup</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <!-- Load Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body style="display:flex; align-items:center; justify-content:center; height:100vh; background:var(--bg-primary)">
+
+  <div class="card" style="width: 100%; max-width: 400px; text-align: center;">
+    <h2 class="mb-4">First Time Setup</h2>
+    <p class="text-secondary text-sm mb-6">Create your initial Super Admin account. Make sure you have disabled <b>"Confirm email"</b> in your Supabase Auth settings first!</p>
+    
+    <button class="btn btn-primary w-full" id="setup-btn" onclick="createSuperAdmin()">Create Super Admin</button>
+    <div id="setup-msg" class="mt-4 text-sm"></div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script>
+    const sb = initSupabase();
+
+    async function createSuperAdmin() {
+      const btn = document.getElementById('setup-btn');
+      const msg = document.getElementById('setup-msg');
+      btn.disabled = true;
+      btn.textContent = 'Creating...';
+
+      const loginId = 'Anish@Thapa';
+      const password = '20881118';
+      const fullName = 'Anish Thapa';
+      const role = 'super_admin';
+      const email = `${loginId}@agency.os`;
+
+      try {
+        // Since we are not using Supabase Auth anymore, we just generate a random UUID
+        // and insert directly into the profiles table.
+        const id = crypto.randomUUID();
+
+        const { data, error } = await sb.from('profiles').upsert({
+          id: id,
+          login_id: loginId,
+          full_name: fullName,
+          role: role,
+          password: password,
+          status: 'active'
+        }, { onConflict: 'login_id' });
+
+        // Optional: if profile already exists (maybe they ran it twice), just ignore
+        if (error && error.code !== '23505') {
+          throw error;
+        }
+
+        msg.innerHTML = '<span class="text-success">Super Admin created successfully! Redirecting...</span>';
+        
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 2000);
+
+      } catch (err) {
+        msg.innerHTML = `<span class="text-danger">${err.message}</span>`;
+        btn.disabled = false;
+        btn.textContent = 'Try Again';
+      }
+    }
+  </script>
+</body>
+</html>
